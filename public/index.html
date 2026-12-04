@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="tomato">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindYourFashion — Shop the Look in India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f4f6;
+      --surface: #ffffff;
+      --surface-2: #f9fafb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #ff6347;
+      --accent-hover: #e5533d;
+      --accent-soft: #fff1ee;
+      --accent-text: #ffffff;
+      --chip-bg: #f3f4f6;
+      --shadow: 0 6px 24px rgba(17, 24, 39, 0.05);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 28px 16px 72px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2, .card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--surface-2);
+      transition: border-color 0.25s ease, transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .dropzone input { display: none; }
+
+    .dropzone-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .dropzone strong { font-size: 1.02rem; }
+    .dropzone span { color: var(--muted); font-size: 0.88rem; }
+
+    /* Full Uploaded Photo Preview */
+    .upload-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .upload-preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .upload-preview-frame {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .upload-preview-wrap img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+    }
+
+    .upload-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .file-name {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Garment Selector */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--chip-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+      scroll-margin-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .preview-box {
+      position: sticky;
+      top: 20px;
+    }
+
+    .preview-img-wrap {
+      margin-top: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .preview-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #ffffff;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .preview-box img {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .part-highlight {
+      position: absolute;
+      border: 2.5px solid var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 0 0 9999px rgba(17, 24, 39, 0.44), 0 0 20px rgba(255, 99, 71, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        left 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease;
+    }
+
+    .part-highlight.visible {
+      opacity: 1;
+    }
+
+    .part-highlight-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Store Filter Pills */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .result-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .store-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .filter-pill {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover { color: var(--text); border-color: var(--accent); }
+    .filter-pill.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Visual Product Grid */
+    .results-grid {
+      list-style: none;
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .result-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+    }
+
+    .result-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .product-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+
+    .result-card:hover .product-thumb {
+      transform: scale(1.05);
+    }
+
+    .price-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 7px;
+    }
+
+    .store-badge {
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .result-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .view-cta {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+
+    .result-card:hover .view-cta { color: var(--accent); }
+
+    /* Loading Skeleton */
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .skeleton-card {
+      height: 290px;
+      border-radius: 14px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--border);
+      animation: pulseLight 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseLight {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: #dc2626;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .fallback-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .fallback-box a {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .fallback-box a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>FindYourFashion</h1>
+          <p class="brand-sub">Segment any outfit photo &amp; shop matching pieces across 25 Indian stores.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="card hero-card">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" />
+        <div class="dropzone-icon">&#10024;</div>
+        <strong>Click to upload or drag &amp; drop an outfit photo</strong>
+        <span>PNG, JPG, or WebP up to 10 MB</span>
+      </label>
+
+      <div class="upload-preview-wrap hidden" id="uploadPreviewWrap">
+        <div class="upload-preview-bar">
+          <span class="file-name" id="fileName">No file selected</span>
+          <button type="button" class="btn btn-outline" id="removePhotoBtn">Remove Photo</button>
+        </div>
+        <div class="upload-preview-frame">
+          <img id="uploadPreviewImg" alt="Uploaded outfit preview" />
+        </div>
+      </div>
+
+      <div class="upload-actions">
+        <span class="file-name" id="fileHint">Ready when you are</span>
+        <button type="button" class="btn" id="analyzeBtn" disabled>Analyze Outfit</button>
+      </div>
+
+      <p class="status hidden" id="uploadStatus">Segmenting clothing pieces with AI...</p>
+      <p class="error hidden" id="uploadError"></p>
+    </section>
+
+    <section class="card hidden" id="selectorCard">
+      <h2>Select What to Search</h2>
+      <p class="status" id="detectedSummary"></p>
+      <div class="chips" id="partChips"></div>
+    </section>
+
+    <section class="workspace hidden" id="workspace">
+      <div class="card preview-box">
+        <h3 id="selectedTitle">Selected Item</h3>
+        <div class="preview-img-wrap">
+          <div class="preview-stage" id="previewStage">
+            <img id="selectedImg" alt="Uploaded outfit photo" />
+            <div class="part-highlight" id="partHighlight">
+              <span class="part-highlight-tag" id="partHighlightTag"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="resultsCard">
+        <div class="results-header">
+          <h3>Where to Buy in India</h3>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <div class="store-filters hidden" id="storeFilters"></div>
+
+        <p class="status hidden" id="searchStatus">Searching Google Lens across 25 Indian fashion stores...</p>
+        <div class="skeleton-grid hidden" id="skeletonGrid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <p class="error hidden" id="searchError"></p>
+        <ul class="results-grid" id="resultsList"></ul>
+        <div class="fallback-box hidden" id="fallbackBox"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const FALLBACK_THUMB =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="375" viewBox="0 0 300 375">' +
+        '<rect width="300" height="375" fill="#f3f4f6"/>' +
+        '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="16">No Preview</text>' +
+        '</svg>'
+      );
+
+    const CATEGORY_BBOX_FALLBACKS = {
+      'Hat': [0.30, 0.03, 0.70, 0.22],
+      'Sunglasses': [0.33, 0.10, 0.67, 0.22],
+      'Scarf': [0.30, 0.18, 0.70, 0.36],
+      'Upper-clothes': [0.22, 0.20, 0.78, 0.56],
+      'Dress': [0.22, 0.20, 0.78, 0.84],
+      'Belt': [0.28, 0.46, 0.72, 0.56],
+      'Skirt': [0.24, 0.48, 0.76, 0.82],
+      'Pants': [0.24, 0.48, 0.76, 0.90],
+      'Bag': [0.55, 0.36, 0.88, 0.72],
+      'Left-shoe': [0.25, 0.82, 0.50, 0.98],
+      'Right-shoe': [0.50, 0.82, 0.75, 0.98],
+    };
+
+    if (window.anime) {
+      anime({
+        targets: ['.topbar', '.hero-card'],
+        opacity: [0, 1],
+        translateY: [16, 0],
+        delay: anime.stagger(80),
+        duration: 550,
+        easing: 'easeOutCubic',
+      });
+    }
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadPreviewWrap = document.getElementById('uploadPreviewWrap');
+    const uploadPreviewImg = document.getElementById('uploadPreviewImg');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    const fileName = document.getElementById('fileName');
+    const fileHint = document.getElementById('fileHint');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const uploadError = document.getElementById('uploadError');
+
+    const selectorCard = document.getElementById('selectorCard');
+    const detectedSummary = document.getElementById('detectedSummary');
+    const partChips = document.getElementById('partChips');
+
+    const workspace = document.getElementById('workspace');
+    const selectedTitle = document.getElementById('selectedTitle');
+    const previewStage = document.getElementById('previewStage');
+    const selectedImg = document.getElementById('selectedImg');
+    const partHighlight = document.getElementById('partHighlight');
+    const partHighlightTag = document.getElementById('partHighlightTag');
+    const resultsCard = document.getElementById('resultsCard');
+    const resultCount = document.getElementById('resultCount');
+    const storeFilters = document.getElementById('storeFilters');
+    const searchStatus = document.getElementById('searchStatus');
+    const skeletonGrid = document.getElementById('skeletonGrid');
+    const searchError = document.getElementById('searchError');
+    const resultsList = document.getElementById('resultsList');
+    const fallbackBox = document.getElementById('fallbackBox');
+
+    let selectedFile = null;
+    let currentPieces = [];
+    let currentOriginal = '';
+    let activeLabel = '';
+    let allMatches = [];
+    let activeStoreFilter = 'ALL';
+    const bboxCache = new Map();
+
+    function setSelectedFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      selectedFile = file;
+      fileName.textContent = file.name;
+      fileHint.textContent = `${(file.size / 1024).toFixed(0)} KB selected`;
+      analyzeBtn.disabled = false;
+      uploadError.classList.add('hidden');
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadPreviewImg.src = e.target.result;
+        dropzone.classList.add('hidden');
+        uploadPreviewWrap.classList.remove('hidden');
+        if (window.anime) {
+          anime({
+            targets: uploadPreviewWrap,
+            opacity: [0, 1],
+            translateY: [10, 0],
+            duration: 380,
+            easing: 'easeOutCubic',
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSelectedFile() {
+      selectedFile = null;
+      currentPieces = [];
+      currentOriginal = '';
+      activeLabel = '';
+      allMatches = [];
+      bboxCache.clear();
+      fileInput.value = '';
+      uploadPreviewImg.src = '';
+      selectedImg.src = '';
+      fileName.textContent = 'No file selected';
+      fileHint.textContent = 'Ready when you are';
+      analyzeBtn.disabled = true;
+
+      uploadPreviewWrap.classList.add('hidden');
+      dropzone.classList.remove('hidden');
+      uploadStatus.classList.add('hidden');
+      uploadError.classList.add('hidden');
+      selectorCard.classList.add('hidden');
+      workspace.classList.add('hidden');
+      partHighlight.classList.remove('visible');
+
+      if (window.anime) {
+        anime({
+          targets: dropzone,
+          opacity: [0, 1],
+          translateY: [8, 0],
+          duration: 320,
+          easing: 'easeOutQuad',
+        });
+      }
+    }
+
+    removePhotoBtn.addEventListener('click', removeSelectedFile);
+    fileInput.addEventListener('change', () => setSelectedFile(fileInput.files[0]));
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      setSelectedFile(e.dataTransfer.files[0]);
+    });
+
+    analyzeBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+
+      analyzeBtn.disabled = true;
+      uploadStatus.classList.remove('hidden');
+      uploadError.classList.add('hidden');
+      selectorCard.classList.add('hidden');
+      workspace.classList.add('hidden');
+      bboxCache.clear();
+
+      try {
+        const formData = new FormData();
+        formData.append('image', selectedFile);
+
+        const res = await fetch('/api/segment', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Segmentation failed.');
+
+        currentPieces = data.pieces || [];
+        currentOriginal = data.originalImage;
+        activeLabel = '';
+
+        selectorCard.classList.remove('hidden');
+        if (window.anime) {
+          anime({
+            targets: selectorCard,
+            opacity: [0, 1],
+            translateY: [16, 0],
+            duration: 420,
+            easing: 'easeOutCubic',
+          });
+        }
+
+        if (currentPieces.length === 0) {
+          detectedSummary.textContent = 'No individual clothing parts detected — searching the full image.';
+          partChips.innerHTML = '';
+          selectItem('Whole Image', currentOriginal, null);
+        } else {
+          detectedSummary.textContent = `Detected ${currentPieces.length} pieces: ${currentPieces.map((p) => p.category).join(', ')}`;
+          renderChips(true);
+        }
+      } catch (err) {
+        uploadError.textContent = err.message;
+        uploadError.classList.remove('hidden');
+      } finally {
+        analyzeBtn.disabled = false;
+        uploadStatus.classList.add('hidden');
+      }
+    });
+
+    function renderChips(animateChips = false) {
+      partChips.innerHTML = '';
+
+      partChips.appendChild(makeChip('Whole Image', currentOriginal, null));
+      currentPieces.forEach((p) => {
+        partChips.appendChild(makeChip(p.category, p.image, p));
+      });
+
+      if (animateChips && window.anime) {
+        anime({
+          targets: '#partChips .chip',
+          opacity: [0, 1],
+          scale: [0.9, 1],
+          delay: anime.stagger(45),
+          duration: 320,
+          easing: 'easeOutBack',
+        });
+      }
+    }
+
+    function makeChip(label, searchSrc, piece) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `chip${activeLabel === label ? ' active' : ''}`;
+      btn.textContent = label;
+      btn.onclick = () => selectItem(label, searchSrc, piece);
+      return btn;
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function resolvePieceBbox(label, piece) {
+      if (!piece) return null;
+      if (Array.isArray(piece.bbox) && piece.bbox.length === 4) {
+        return piece.bbox;
+      }
+      if (bboxCache.has(label)) {
+        return bboxCache.get(label);
+      }
+
+      const fallback = CATEGORY_BBOX_FALLBACKS[label] || [0.18, 0.18, 0.82, 0.82];
+      try {
+        const [origImg, partImg] = await Promise.all([
+          loadImage(currentOriginal),
+          loadImage(piece.image),
+        ]);
+
+        const scale = 96 / Math.max(origImg.naturalWidth, origImg.naturalHeight, 1);
+        const ow = Math.max(16, Math.round(origImg.naturalWidth * scale));
+        const oh = Math.max(16, Math.round(origImg.naturalHeight * scale));
+
+        const padRatio = 20 / Math.max(partImg.naturalWidth, 1);
+        const pw = Math.max(6, Math.round((partImg.naturalWidth - 40) * scale));
+        const ph = Math.max(6, Math.round((partImg.naturalHeight - 40) * scale));
+
+        if (pw >= ow || ph >= oh || pw < 6 || ph < 6 || padRatio >= 0.45) {
+          bboxCache.set(label, fallback);
+          return fallback;
+        }
+
+        const oc = document.createElement('canvas');
+        oc.width = ow;
+        oc.height = oh;
+        const octx = oc.getContext('2d', { willReadFrequently: true });
+        octx.drawImage(origImg, 0, 0, ow, oh);
+        const oData = octx.getImageData(0, 0, ow, oh).data;
+
+        const pc = document.createElement('canvas');
+        pc.width = pw;
+        pc.height = ph;
+        const pctx = pc.getContext('2d', { willReadFrequently: true });
+        pctx.drawImage(
+          partImg,
+          20,
+          20,
+          Math.max(1, partImg.naturalWidth - 40),
+          Math.max(1, partImg.naturalHeight - 40),
+          0,
+          0,
+          pw,
+          ph
+        );
+        const pData = pctx.getImageData(0, 0, pw, ph).data;
+
+        let bestX = Math.round(fallback[0] * ow);
+        let bestY = Math.round(fallback[1] * oh);
+        let bestScore = Infinity;
+
+        const step = 2;
+        for (let y = 0; y <= oh - ph; y += step) {
+          for (let x = 0; x <= ow - pw; x += step) {
+            let err = 0;
+            let count = 0;
+            for (let py = 0; py < ph; py += 2) {
+              for (let px = 0; px < pw; px += 2) {
+                const pi = (py * pw + px) * 4;
+                const pr = pData[pi];
+                const pg = pData[pi + 1];
+                const pb = pData[pi + 2];
+                if (pr > 246 && pg > 246 && pb > 246) continue;
+
+                const oi = ((y + py) * ow + (x + px)) * 4;
+                err +=
+                  Math.abs(oData[oi] - pr) +
+                  Math.abs(oData[oi + 1] - pg) +
+                  Math.abs(oData[oi + 2] - pb);
+                count++;
+              }
+            }
+            if (count > 4) {
+              const avgErr = err / count;
+              if (avgErr < bestScore) {
+                bestScore = avgErr;
+                bestX = x;
+                bestY = y;
+              }
+            }
+          }
+        }
+
+        const box = [
+          Math.max(0.01, bestX / ow),
+          Math.max(0.01, bestY / oh),
+          Math.min(0.99, (bestX + pw) / ow),
+          Math.min(0.99, (bestY + ph) / oh),
+        ];
+        bboxCache.set(label, box);
+        return box;
+      } catch {
+        bboxCache.set(label, fallback);
+        return fallback;
+      }
+    }
+
+    function applyHighlight(label, bbox) {
+      if (!bbox || label === 'Whole Image') {
+        partHighlight.classList.remove('visible');
+        partHighlightTag.textContent = '';
+        return;
+      }
+
+      const [x1, y1, x2, y2] = bbox;
+      const left = Math.max(0, x1 * 100);
+      const top = Math.max(0, y1 * 100);
+      const width = Math.min(100 - left, Math.max(8, (x2 - x1) * 100));
+      const height = Math.min(100 - top, Math.max(8, (y2 - y1) * 100));
+
+      partHighlight.style.left = `${left.toFixed(2)}%`;
+      partHighlight.style.top = `${top.toFixed(2)}%`;
+      partHighlight.style.width = `${width.toFixed(2)}%`;
+      partHighlight.style.height = `${height.toFixed(2)}%`;
+      partHighlightTag.textContent = label;
+      partHighlight.classList.add('visible');
+    }
+
+    function renderStoreFilters() {
+      storeFilters.innerHTML = '';
+      if (allMatches.length === 0) {
+        storeFilters.classList.add('hidden');
+        return;
+      }
+
+      const counts = {};
+      allMatches.forEach((m) => {
+        counts[m.store] = (counts[m.store] || 0) + 1;
+      });
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `filter-pill${activeStoreFilter === 'ALL' ? ' active' : ''}`;
+      allBtn.textContent = `All Stores (${allMatches.length})`;
+      allBtn.onclick = () => {
+        activeStoreFilter = 'ALL';
+        renderStoreFilters();
+        renderMatches();
+      };
+      storeFilters.appendChild(allBtn);
+
+      Object.entries(counts).forEach(([store, count]) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `filter-pill${activeStoreFilter === store ? ' active' : ''}`;
+        pill.textContent = `${store} (${count})`;
+        pill.onclick = () => {
+          activeStoreFilter = store;
+          renderStoreFilters();
+          renderMatches();
+        };
+        storeFilters.appendChild(pill);
+      });
+
+      storeFilters.classList.remove('hidden');
+    }
+
+    function renderMatches() {
+      resultsList.innerHTML = '';
+      const filtered =
+        activeStoreFilter === 'ALL'
+          ? allMatches
+          : allMatches.filter((m) => m.store === activeStoreFilter);
+
+      resultCount.textContent = `${filtered.length} item${filtered.length === 1 ? '' : 's'} found`;
+
+      filtered.forEach((m) => {
+        const li = document.createElement('li');
+        li.className = 'result-card';
+
+        const a = document.createElement('a');
+        a.className = 'result-link';
+        a.href = m.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'product-thumb-wrap';
+
+        const img = document.createElement('img');
+        img.className = 'product-thumb';
+        img.loading = 'lazy';
+        img.src = m.thumbnail || FALLBACK_THUMB;
+        img.alt = m.title;
+        img.onerror = () => {
+          img.src = FALLBACK_THUMB;
+        };
+        thumbWrap.appendChild(img);
+
+        if (m.price) {
+          const pricePill = document.createElement('span');
+          pricePill.className = 'price-pill';
+          pricePill.textContent = m.price;
+          thumbWrap.appendChild(pricePill);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'product-body';
+
+        const badge = document.createElement('span');
+        badge.className = 'store-badge';
+        badge.textContent = m.store;
+
+        const title = document.createElement('span');
+        title.className = 'result-title';
+        title.textContent = m.title;
+
+        const cta = document.createElement('span');
+        cta.className = 'view-cta';
+        cta.textContent = `Shop on ${m.store} \u2192`;
+
+        body.appendChild(badge);
+        body.appendChild(title);
+        body.appendChild(cta);
+
+        a.appendChild(thumbWrap);
+        a.appendChild(body);
+        li.appendChild(a);
+        resultsList.appendChild(li);
+      });
+
+      if (window.anime) {
+        anime({
+          targets: '#resultsList .result-card',
+          opacity: [0, 1],
+          translateY: [20, 0],
+          scale: [0.96, 1],
+          delay: anime.stagger(50),
+          duration: 380,
+          easing: 'easeOutCubic',
+        });
+      }
+    }
+
+    async function selectItem(label, searchSrc, piece) {
+      activeLabel = label;
+      renderChips(false);
+
+      selectedTitle.textContent = label === 'Whole Image' ? 'Whole Outfit' : `Selected: ${label}`;
+      if (selectedImg.src !== currentOriginal) {
+        selectedImg.src = currentOriginal;
+      }
+      workspace.classList.remove('hidden');
+
+      // Slowly transition the main image stage while auto-scrolling down to the search results
+      if (window.anime) {
+        anime.remove(previewStage);
+        anime({
+          targets: previewStage,
+          opacity: [0.68, 1],
+          scale: [0.97, 1],
+          duration: 780,
+          easing: 'easeInOutCubic',
+        });
+      }
+
+      requestAnimationFrame(() => {
+        resultsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      const bbox = await resolvePieceBbox(label, piece);
+      applyHighlight(label, bbox);
+
+      resultsList.innerHTML = '';
+      storeFilters.classList.add('hidden');
+      resultCount.textContent = '';
+      fallbackBox.classList.add('hidden');
+      searchError.classList.add('hidden');
+      searchStatus.classList.remove('hidden');
+      skeletonGrid.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: searchSrc }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Search failed.');
+
+        allMatches = data.matches || [];
+        activeStoreFilter = 'ALL';
+
+        if (allMatches.length > 0) {
+          renderStoreFilters();
+          renderMatches();
+        } else {
+          resultCount.textContent = '0 matches';
+          const query = encodeURIComponent(`${data.bestGuess || label} buy online india`);
+          fallbackBox.textContent = '';
+
+          fallbackBox.appendChild(
+            document.createTextNode('No direct matches found on the 25 target stores.')
+          );
+
+          if (data.bestGuess) {
+            fallbackBox.appendChild(document.createTextNode(' Detected style: '));
+            const strong = document.createElement('strong');
+            strong.textContent = data.bestGuess;
+            fallbackBox.appendChild(strong);
+            fallbackBox.appendChild(document.createTextNode('.'));
+          }
+
+          fallbackBox.appendChild(document.createElement('br'));
+          const shopLink = document.createElement('a');
+          shopLink.href = `https://www.google.com/search?tbm=shop&q=${query}`;
+          shopLink.target = '_blank';
+          shopLink.rel = 'noopener noreferrer';
+          shopLink.textContent = 'Search Google Shopping India \u2192';
+          fallbackBox.appendChild(shopLink);
+
+          fallbackBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        searchError.textContent = err.message;
+        searchError.classList.remove('hidden');
+      } finally {
+        searchStatus.classList.add('hidden');
+        skeletonGrid.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

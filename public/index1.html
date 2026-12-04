@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindYourFashion — Shop the Look in India</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #111827;
+      --accent-hover: #374151;
+      --chip-bg: #f3f4f6;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      margin-bottom: 24px;
+    }
+
+    .dropzone {
+      border: 2px dashed #d1d5db;
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: #f9fafb;
+    }
+
+    .dropzone input {
+      display: none;
+    }
+
+    .dropzone strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .dropzone span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .upload-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .file-name {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .search-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover { background: #e5e7eb; }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .preview-box img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-top: 12px;
+    }
+
+    .results-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .result-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .store-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--chip-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    .error {
+      color: #b91c1c;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    .fallback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .fallback-box a {
+      color: var(--text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>FindYourFashion</h1>
+      <p>Upload any outfit photo, pick a garment, and find where to buy it in India.</p>
+    </header>
+
+    <section class="card">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*">
+        <strong>Click to upload or drag &amp; drop an outfit photo</strong>
+        <span>PNG, JPG, or WebP up to 10 MB</span>
+      </label>
+      <div class="upload-actions">
+        <span class="file-name" id="fileName">No file selected</span>
+        <button class="btn" id="analyzeBtn" disabled>Analyze Outfit</button>
+      </div>
+      <p class="status hidden" id="uploadStatus">Segmenting clothing pieces...</p>
+      <p class="error hidden" id="uploadError"></p>
+    </section>
+
+    <section class="card hidden" id="selectorCard">
+      <h2>Select What to Search</h2>
+      <p class="status" id="detectedSummary"></p>
+      <form class="search-row" id="partSearchForm">
+        <input type="text" id="partSearchInput" placeholder="Search part by name (e.g. Pants, Hat) or 'whole'">
+        <button type="submit" class="btn">Show</button>
+      </form>
+      <div class="chips" id="partChips"></div>
+    </section>
+
+    <section class="workspace hidden" id="workspace">
+      <div class="card preview-box">
+        <h3 id="selectedTitle">Selected Item</h3>
+        <img id="selectedImg" alt="Selected fashion item">
+      </div>
+
+      <div class="card">
+        <h3>Where to Buy in India</h3>
+        <p class="status hidden" id="searchStatus">Searching Indian fashion stores...</p>
+        <p class="error hidden" id="searchError"></p>
+        <ul class="results-list" id="resultsList"></ul>
+        <div class="fallback-box hidden" id="fallbackBox"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const uploadError = document.getElementById('uploadError');
+
+    const selectorCard = document.getElementById('selectorCard');
+    const detectedSummary = document.getElementById('detectedSummary');
+    const partSearchForm = document.getElementById('partSearchForm');
+    const partSearchInput = document.getElementById('partSearchInput');
+    const partChips = document.getElementById('partChips');
+
+    const workspace = document.getElementById('workspace');
+    const selectedTitle = document.getElementById('selectedTitle');
+    const selectedImg = document.getElementById('selectedImg');
+    const searchStatus = document.getElementById('searchStatus');
+    const searchError = document.getElementById('searchError');
+    const resultsList = document.getElementById('resultsList');
+    const fallbackBox = document.getElementById('fallbackBox');
+
+    let selectedFile = null;
+    let currentPieces = [];
+    let currentOriginal = '';
+    let activeLabel = '';
+
+    function setSelectedFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      selectedFile = file;
+      fileName.textContent = file.name;
+      analyzeBtn.disabled = false;
+    }
+
+    fileInput.addEventListener('change', () => setSelectedFile(fileInput.files[0]));
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      setSelectedFile(e.dataTransfer.files[0]);
+    });
+
+    analyzeBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+
+      analyzeBtn.disabled = true;
+      uploadStatus.classList.remove('hidden');
+      uploadError.classList.add('hidden');
+      selectorCard.classList.add('hidden');
+      workspace.classList.add('hidden');
+
+      try {
+        const formData = new FormData();
+        formData.append('image', selectedFile);
+
+        const res = await fetch('/api/segment', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Segmentation failed.');
+
+        currentPieces = data.pieces || [];
+        currentOriginal = data.originalImage;
+        activeLabel = '';
+
+        if (currentPieces.length === 0) {
+          detectedSummary.textContent = 'No individual clothing parts detected — showing the full image.';
+          selectorCard.classList.remove('hidden');
+          partSearchForm.classList.add('hidden');
+          partChips.innerHTML = '';
+          selectItem('Whole Image', currentOriginal);
+        } else {
+          detectedSummary.textContent = `Detected: ${currentPieces.map((p) => p.category).join(', ')}`;
+          selectorCard.classList.remove('hidden');
+          partSearchForm.classList.remove('hidden');
+          partSearchInput.value = '';
+          renderChips();
+        }
+      } catch (err) {
+        uploadError.textContent = err.message;
+        uploadError.classList.remove('hidden');
+      } finally {
+        analyzeBtn.disabled = false;
+        uploadStatus.classList.add('hidden');
+      }
+    });
+
+    function renderChips(filter = '') {
+      partChips.innerHTML = '';
+      const q = filter.trim().toLowerCase();
+
+      if (!q || 'whole image'.includes(q)) {
+        partChips.appendChild(makeChip('Whole Image', currentOriginal));
+      }
+
+      currentPieces
+        .filter((p) => p.category.toLowerCase().includes(q))
+        .forEach((p) => partChips.appendChild(makeChip(p.category, p.image)));
+    }
+
+    function makeChip(label, src) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `chip${activeLabel === label ? ' active' : ''}`;
+      btn.textContent = label;
+      btn.onclick = () => selectItem(label, src);
+      return btn;
+    }
+
+    partSearchInput.addEventListener('input', () => renderChips(partSearchInput.value));
+
+    partSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = partSearchInput.value.trim().toLowerCase();
+      if (!q) return;
+
+      if ('whole image'.includes(q)) {
+        selectItem('Whole Image', currentOriginal);
+        return;
+      }
+
+      const match = currentPieces.find((p) => p.category.toLowerCase().includes(q));
+      if (match) {
+        selectItem(match.category, match.image);
+      }
+    });
+
+    async function selectItem(label, src) {
+      activeLabel = label;
+      renderChips(partSearchInput.value);
+
+      selectedTitle.textContent = label;
+      selectedImg.src = src;
+      workspace.classList.remove('hidden');
+
+      resultsList.innerHTML = '';
+      fallbackBox.classList.add('hidden');
+      searchError.classList.add('hidden');
+      searchStatus.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: src }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Search failed.');
+
+        if (data.matches.length > 0) {
+          data.matches.forEach((m) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.className = 'result-item';
+            a.href = m.link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+
+            const badge = document.createElement('span');
+            badge.className = 'store-badge';
+            badge.textContent = m.store;
+
+            const title = document.createElement('span');
+            title.className = 'result-title';
+            title.textContent = m.title;
+
+            a.appendChild(badge);
+            a.appendChild(title);
+            li.appendChild(a);
+            resultsList.appendChild(li);
+          });
+        } else {
+          const query = encodeURIComponent(`${data.bestGuess || label} buy online india`);
+          fallbackBox.innerHTML = `
+            No direct matches found on the 25 target stores.${
+              data.bestGuess ? ` Detected style: <strong>${data.bestGuess}</strong>.` : ''
+            }
+            <br><a href="https://www.google.com/search?tbm=shop&q=${query}" target="_blank" rel="noopener noreferrer">Search Google Shopping India &rarr;</a>
+          `;
+          fallbackBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        searchError.textContent = err.message;
+        searchError.classList.remove('hidden');
+      } finally {
+        searchStatus.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
